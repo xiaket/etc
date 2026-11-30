@@ -9,7 +9,7 @@ local hostname = hs.host.localizedName():gsub("%.local$", "")
 local baseFeatures = {
   -- Simple app maps
   a = "Safari",
-  b = "Books",
+  b = "Burrow",
   c = "Canva",
   f = "Finder",
   g = function()
