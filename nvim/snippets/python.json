@@ -9,6 +9,6 @@
   },
   "shell": {
     "prefix": "shell",
-    "body": "from ptpython.repl import embed; embed(globals(), locals())"
+    "body": "import os; from ptpython.repl import embed, run_config; embed(globals(), locals(), history_filename=os.path.expanduser('~/.ptpython_history'), configure=run_config)"
   }
 }
