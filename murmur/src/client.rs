@@ -115,15 +115,14 @@ impl WhisperClient {
 
     pub async fn enhance_text(&self, prompt: &str) -> Result<String> {
         let request_body = serde_json::json!({
-            "model": "gpt-3.5-turbo",
+            "model": "gpt-6.1-terra",
             "messages": [
                 {
                     "role": "user",
                     "content": prompt
                 }
             ],
-            "max_tokens": 2000,
-            "temperature": 0.3
+            "max_completion_tokens": 128000
         });
 
         let response = self
