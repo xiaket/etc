@@ -130,18 +130,20 @@ vim.api.nvim_create_autocmd({ "InsertLeave", "FocusLost" }, {
   once = false,
 })
 
--- auto save and load views.
-vim.api.nvim_create_autocmd("BufWrite", {
-  pattern = "*",
-  command = "mkview",
-  once = true,
-})
-
-vim.api.nvim_create_autocmd("BufRead", {
-  pattern = "*",
-  command = "silent! loadview",
-  once = true,
-})
+local view_group = vim.api.nvim_create_augroup("FileViews", { clear = true })
+for event, command in pairs({ BufWinLeave = "silent mkview", BufWinEnter = "silent! loadview" }) do
+  vim.api.nvim_create_autocmd(event, {
+    group = view_group,
+    callback = function(args)
+      if vim.bo[args.buf].buftype ~= "" or vim.api.nvim_buf_get_name(args.buf) == "" then
+        return
+      end
+      vim.api.nvim_buf_call(args.buf, function()
+        vim.cmd(command)
+      end)
+    end,
+  })
+end
 
 -- Create a user command to toggle autoformat for the current buffer
 vim.api.nvim_create_user_command("ConformFormatToggle", function()
