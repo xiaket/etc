@@ -32,6 +32,7 @@ local leader_config = {
   ["k"] = { cmd = ":WSplitUp<cr>", desc = "create split above" },
   ["l"] = { cmd = ":WSplitRight<cr>", desc = "create split on right" },
   ["o"] = { cmd = ":WToggleExplorer<cr>", desc = "Toggle file window" },
+  ["q"] = { cmd = ":bd<cr>", desc = "close buffer" },
   ["s"] = { cmd = ":WNextBuffer<cr>", desc = "next buffer" },
   ["t"] = {
     { cmd = '<CMD>lua require("FTerm").toggle()<CR>', mode = "n", desc = "toggle terminal" },
@@ -42,7 +43,6 @@ local leader_config = {
     },
   },
   ["v"] = { cmd = ":CopilotChatToggle<cr>", desc = "Toggle Copilot Chat" },
-  ["x"] = { cmd = ":bd<cr>", desc = "close buffer" },
   ["z"] = { cmd = "za", desc = "toggle fold" },
 }
 
